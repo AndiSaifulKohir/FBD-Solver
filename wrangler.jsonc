@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fbd-solver",
+  "compatibility_date": "2026-11-01",
+  // Static site lives under dist/fbd-solver/ so asaiko.org/fbd-solver/ maps to the right files.
+  "build": { "command": "node scripts/build-cloudflare.mjs" },
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "routes": [
+    { "pattern": "asaiko.org/fbd-solver*", "zone_name": "asaiko.org" }
+  ],
+  "workers_dev": true
+}

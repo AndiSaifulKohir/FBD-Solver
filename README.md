@@ -209,3 +209,9 @@ This project was built with the help of Claude and GitHub Copilot in VS Code.
 ## License
 
 MIT
+
+## Deploy (Cloudflare Workers)
+
+Live at https://asaiko.org/fbd-solver/. Cloudflare Workers Builds runs `npx wrangler deploy` on every push to `main`.
+`wrangler.jsonc` runs `node scripts/build-cloudflare.mjs`, which copies the site into `dist/fbd-solver/`, and sets the route `asaiko.org/fbd-solver*`.
+When you add a new file the site needs, add it to the list in `scripts/build-cloudflare.mjs`.
