@@ -3,7 +3,7 @@
 Draw a beam, frame or truss, add supports and loads, and get the reactions, internal forces and bar forces for statically determinate problems. Everything runs in the browser. There is no server and no build step.
 Still in development, expect bugs and breaking changes. Found an issue? Please let me know.
 
-**Live web version:** *[FBD-Solver](https://andisaifulkohir.github.io/FBD-Solver/)*
+**Live web version:** *[FBD-Solver](https://asaiko.work/fbd-solver/)*
 
 Two modes, chosen with the **Frame** / **Truss** buttons:
 
@@ -35,7 +35,7 @@ Then open the address it prints.
 To publish it, push to GitHub and turn on **Settings → Pages → Deploy from a branch → `main` / root**. The repo is the site.
 
 The Quick access menu is shared with the portfolio homepage and loads from
-`https://andisaifulkohir.github.io/assets/`. It therefore requires an internet
+`/assets/` on asaiko.work. It therefore requires an internet
 connection; update `assets/quick-access.html` in the homepage project to change
 the menu for all three pages.
 
@@ -212,6 +212,6 @@ MIT
 
 ## Deploy (Cloudflare Workers)
 
-Live at https://asaiko.org/fbd-solver/. Cloudflare Workers Builds runs `npx wrangler deploy` on every push to `main`.
-`wrangler.jsonc` runs `node scripts/build-cloudflare.mjs`, which copies the site into `dist/fbd-solver/`, and sets the route `asaiko.org/fbd-solver*`.
+Live at https://asaiko.work/fbd-solver/. Cloudflare Workers Builds runs `npx wrangler deploy` on every push to `main`.
+`wrangler.jsonc` runs `node scripts/build-cloudflare.mjs`, which copies the site into `dist/fbd-solver/`, and sets the routes `asaiko.work/fbd-solver*` and (during the domain move) `asaiko.org/fbd-solver*`.
 When you add a new file the site needs, add it to the list in `scripts/build-cloudflare.mjs`.

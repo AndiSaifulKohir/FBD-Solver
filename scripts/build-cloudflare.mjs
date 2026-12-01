@@ -1,4 +1,4 @@
-// Copies the static site into dist/fbd-solver/ so Cloudflare serves it at asaiko.org/fbd-solver/.
+// Copies the static site into dist/fbd-solver/ so Cloudflare serves it at asaiko.work/fbd-solver/.
 // Run automatically by `wrangler deploy` (see wrangler.jsonc > build.command).
 import { cpSync, rmSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
