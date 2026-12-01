@@ -32,7 +32,7 @@ npx serve .
 
 Then open the address it prints.
 
-To publish it, push to GitHub and turn on **Settings → Pages → Deploy from a branch → `main` / root**. The repo is the site.
+To publish it, push to `main`; Cloudflare deploys it (see **Deploy (Cloudflare Workers)** below).
 
 The Quick access menu is shared with the portfolio homepage and loads from
 `/assets/` on asaiko.work. It therefore requires an internet
