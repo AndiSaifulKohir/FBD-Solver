@@ -5,9 +5,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test",
+    "test": "node --test --import ./tests/setup.js",
     "start": "npx serve ."
   },
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=20.6"
+  },
   "license": "MIT"
 }

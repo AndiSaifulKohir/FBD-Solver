@@ -9,6 +9,7 @@ import { directionOf } from './mathutil.js';
 import { fmt } from './format.js';
 import { pointKeys } from './model.js';
 import { DIAGRAM_INFO } from './internal.js';
+import { t } from './teks.js';
 import { toDisplay, unitLabel, fromDisplay } from './units.js';
 import { dimensionChains, boundsOf } from './dimensions.js';
 
@@ -650,7 +651,7 @@ export function renderDiagram(problem, solution, internal, kind) {
   if (internal.status !== 'ok') return s + note(internal.message);
 
   const maxAbs = Math.max(0, ...internal.members.flatMap((m) => m.stations.map((st) => Math.abs(st[kind]))));
-  if (maxAbs < 1e-9) return s + note(`${info.title} is zero everywhere for this loading.`);
+  if (maxAbs < 1e-9) return s + note(t('diagram.nol', { judul: info.title }));
 
   // Trusses: a force map. Each bar's thickness shows the size of its force.
   if (internal.members.every((m) => m.constant)) {

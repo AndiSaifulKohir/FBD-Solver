@@ -23,6 +23,7 @@
  */
 import { clean, directionOf, supportLabel, momentAbout, rref, loadParts, portionParts } from './mathutil.js';
 import { buildFrame, inBranch } from './frame.js';
+import { t } from './teks.js';
 
 export { clean, directionOf, supportLabel };
 
@@ -132,19 +133,19 @@ function hingeEquations(problem, supports, unknowns, frame) {
   const supportLoc = new Map();
   for (const s of supports) {
     const loc = frame.locate(s.x, s.y);
-    if (!loc) return { error: 'A support is not on a member. Place it on a member or joint.' };
+    if (!loc) return { error: t('solver.tumpuanTakDiBatang') };
     supportLoc.set(s.id, loc);
   }
   const forceLoc = [];
   for (const f of problem.forces) {
     const loc = frame.locate(f.x, f.y);
-    if (!loc) return { error: 'A point force is not on a member. Place it on a member or joint.' };
+    if (!loc) return { error: t('solver.gayaTakDiBatang') };
     forceLoc.push(loc);
   }
   const momentLoc = [];
   for (const c of problem.moments) {
     const loc = frame.locate(c.x, c.y);
-    if (!loc) return { error: 'An applied moment is not on a member. Place it on a member or joint.' };
+    if (!loc) return { error: t('solver.momenTakDiBatang') };
     momentLoc.push(loc);
   }
 
@@ -158,11 +159,11 @@ function hingeEquations(problem, supports, unknowns, frame) {
     if (branches.length < 2) continue; // a hinge at a free end releases nothing
 
     if (momentLoc.some((loc) => loc.node === node)) {
-      return { error: 'An applied moment cannot be placed at a hinge.' };
+      return { error: t('solver.momenDiEngsel') };
     }
     for (const u of unknowns) {
       if (u.kind === 'M' && supportLoc.get(u.support).node === node) {
-        return { error: 'A fixed support cannot be placed at a hinge.' };
+        return { error: t('solver.jepitDiEngsel') };
       }
     }
 
@@ -225,7 +226,7 @@ export function solve(problem) {
   if (frame.error) return { ...base, status: 'invalid', message: frame.error };
 
   if (supports.length === 0) {
-    return { ...base, status: 'incomplete', message: 'Add at least one support to hold the body in place.' };
+    return { ...base, status: 'incomplete', message: t('solver.perluTumpuan') };
   }
 
   // Take moments about the first support so its reactions drop out of the moment equation.
@@ -268,7 +269,7 @@ export function solve(problem) {
     return {
       ...common,
       status: 'unstable',
-      message: 'The supports cannot balance these loads, so the body would move. Add a support or change a support type.',
+      message: t('solver.tidakSeimbang'),
     };
   }
 
@@ -278,13 +279,13 @@ export function solve(problem) {
       return {
         ...common,
         status: 'indeterminate',
-        message: `Statically indeterminate: ${n} unknown reactions but only ${equations} equilibrium equations. Remove ${extra} reaction${extra > 1 ? 's' : ''} (for example, change a pin to a roller) or add a hinge.`,
+        message: t('solver.takTentu', { n, persamaan: equations, lebih: extra, s: extra > 1 ? 's' : '' }),
       };
     }
     return {
       ...common,
       status: 'unstable',
-      message: 'The reactions are not independent, for example parallel roller directions or lines of action that meet at one point. Move or change a support.',
+      message: t('solver.reaksiTakBebas'),
     };
   }
 
@@ -313,11 +314,11 @@ export function solve(problem) {
     status: 'solved',
     message:
       n === equations
-        ? `Statically determinate: ${n} unknowns, ${equations} equations. The body is in equilibrium.`
-        : 'The body is in equilibrium for this loading.',
+        ? t('solver.tertentu', { n, persamaan: equations })
+        : t('solver.seimbang'),
     warning:
       n < equations
-        ? `There are only ${n} unknown reactions for ${equations} equilibrium equations, so the structure can move and is balanced only under this particular loading.`
+        ? t('solver.peringatanKurang', { n, persamaan: equations })
         : null,
     reactions,
     check: verify(loads, reactions, scale),

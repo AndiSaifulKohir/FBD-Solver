@@ -13,6 +13,7 @@
  * mechanisms (too few bars) and indeterminate trusses (too many).
  */
 import { directionOf, supportLabel, rref } from './mathutil.js';
+import { t } from './teks.js';
 
 const TOL = 1e-4; // geometric tolerance, metres
 const EPS = 1e-9;
@@ -48,25 +49,25 @@ export function solveTruss(problem) {
   const withJoints = { ...base, joints };
 
   const unsupported = [];
-  if (problem.moments.length) unsupported.push('applied moments');
-  if (problem.distributed.length) unsupported.push('distributed loads');
-  if ((problem.hinges ?? []).length) unsupported.push('hinges');
-  if (problem.supports.some((s) => s.type === 'fixed')) unsupported.push('fixed supports');
+  if (problem.moments.length) unsupported.push(t('rangka.item.momen'));
+  if (problem.distributed.length) unsupported.push(t('rangka.item.merata'));
+  if ((problem.hinges ?? []).length) unsupported.push(t('rangka.item.engsel'));
+  if (problem.supports.some((s) => s.type === 'fixed')) unsupported.push(t('rangka.item.jepit'));
   if (unsupported.length) {
     return {
       ...withJoints,
       status: 'unsupported',
-      message: `A truss uses bars, pin and roller supports, and forces at joints. Remove ${unsupported.join(', ')}, or switch to Frame.`,
+      message: t('rangka.tidakDidukung', { daftar: unsupported.join(', ') }),
     };
   }
   if (problem.members.length === 0) {
-    return { ...withJoints, status: 'incomplete', message: 'Draw bars to build a truss.' };
+    return { ...withJoints, status: 'incomplete', message: t('rangka.gambarBatang') };
   }
   if (bars.length !== problem.members.length) {
     return {
       ...withJoints,
       status: 'invalid',
-      message: 'A bar has zero length. Move its endpoints apart or delete it.',
+      message: t('rangka.panjangNol'),
     };
   }
 
@@ -89,12 +90,12 @@ export function solveTruss(problem) {
     return {
       ...withJoints,
       status: 'invalid',
-      message: 'Truss members are not connected. Join every bar at a shared joint.',
+      message: t('rangka.tidakTerhubung'),
     };
   }
 
   if (problem.supports.length === 0) {
-    return { ...withJoints, status: 'incomplete', message: 'Add supports to hold the truss in place.' };
+    return { ...withJoints, status: 'incomplete', message: t('rangka.perluTumpuan') };
   }
 
   const jointOf = (x, y) => joints.findIndex((p) => Math.hypot(p.x - x, p.y - y) < TOL);
@@ -107,8 +108,8 @@ export function solveTruss(problem) {
       status: 'unsupported',
       message:
         stray === 1
-          ? 'One support or load is not at a joint. In a truss, supports and loads must sit at bar ends.'
-          : `${stray} supports or loads are not at a joint. In a truss, supports and loads must sit at bar ends.`,
+          ? t('rangka.satuTakDiJoint')
+          : t('rangka.banyakTakDiJoint', { n: stray }),
     };
   }
 
@@ -176,7 +177,7 @@ export function solveTruss(problem) {
     return {
       ...common,
       status: 'unstable',
-      message: 'The truss cannot balance these loads, so it would move. It may be a mechanism: add a bar or change a support.',
+      message: t('rangka.tidakSeimbang'),
     };
   }
 
@@ -186,13 +187,13 @@ export function solveTruss(problem) {
       return {
         ...common,
         status: 'indeterminate',
-        message: `Statically indeterminate to degree ${degree}: ${m} bars + ${r} reactions exceed 2 × ${nJoints} joints. Remove ${degree} bar${degree > 1 ? 's' : ''} or reaction${degree > 1 ? 's' : ''}.`,
+        message: t('rangka.takTentu', { derajat: degree, m, r, joint: nJoints, s: degree > 1 ? 's' : '' }),
       };
     }
     return {
       ...common,
       status: 'unstable',
-      message: 'The bars and supports do not form a stable truss: there is a mechanism or a redundant part. Add a bar or move a support.',
+      message: t('rangka.tidakStabil'),
     };
   }
 
@@ -239,11 +240,11 @@ export function solveTruss(problem) {
     status: 'solved',
     message:
       m + r === 2 * nJoints
-        ? `Statically determinate: ${m} bars + ${r} reactions = 2 × ${nJoints} joints.`
-        : 'The truss is in equilibrium for this loading.',
+        ? t('rangka.tertentu', { m, r, joint: nJoints })
+        : t('rangka.seimbang'),
     warning:
       m + r < 2 * nJoints
-        ? `There are fewer bars and reactions (${m + r}) than joint equations (${2 * nJoints}), so this is a mechanism that is balanced only under this particular loading.`
+        ? t('rangka.peringatanKurang', { jumlah: m + r, persamaan: 2 * nJoints })
         : null,
     unknowns: reactionUnknowns,
     reactions,
@@ -285,7 +286,7 @@ export function trussAxial(problem, solution) {
   if (!solution || solution.status !== 'solved') {
     return {
       status: 'unavailable',
-      message: 'Solve the truss first. Normal forces need a stable, determinate truss.',
+      message: t('rangka.hitungDulu'),
       members: [],
       summary: null,
     };

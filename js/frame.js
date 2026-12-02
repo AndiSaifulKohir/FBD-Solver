@@ -10,19 +10,20 @@
  * Pure logic, no DOM.
  */
 import { directionOf } from './mathutil.js';
+import { t } from './teks.js';
 
 export const TOL = 1e-4; // geometric tolerance, metres
 
-const LOOP = 'A hinge inside a closed loop is not supported yet.';
+const LOOP = () => t('frame.loop');
 
 /**
  * Returns { error } if the geometry is unusable, otherwise
  * { nodes, segments, adj, nodeIndex, locate, branches }.
  */
 export function buildFrame(problem) {
-  if (problem.members.length === 0) return { error: 'Draw at least one member before solving.' };
+  if (problem.members.length === 0) return { error: t('frame.belumAdaBatang') };
   if (problem.members.some((m) => Math.hypot(m.x2 - m.x1, m.y2 - m.y1) <= TOL)) {
-    return { error: 'A member has zero length. Move its endpoints apart or delete it.' };
+    return { error: t('frame.panjangNol') };
   }
   const raw = problem.members;
 
@@ -62,7 +63,7 @@ export function buildFrame(problem) {
       const { s, off } = along(m, h.x, h.y);
       return Math.abs(off) < TOL && s > 0 && s < m.length;
     });
-    if (!host) return { error: 'A hinge is not on a member. Place it on a member or at a joint.' };
+    if (!host) return { error: t('frame.engselTakDiBatang') };
     nodeAt(h.x, h.y);
   }
 
@@ -119,13 +120,13 @@ export function buildFrame(problem) {
     }
   }
   if (components > 1) {
-    return { error: 'Members are not connected. Join them at a common joint or intersection.' };
+    return { error: t('frame.tidakTerhubung') };
   }
 
   // Distributed loads become portions on whichever segments they lie along.
   for (const d of problem.distributed) {
     const len = Math.hypot(d.x2 - d.x1, d.y2 - d.y1);
-    if (len < TOL) return { error: 'A distributed load has zero length. Move its endpoints apart or delete it.' };
+    if (len < TOL) return { error: t('frame.merataNol') };
     const [dx, dy] = directionOf(d.angle);
     const w1 = d.w;
     const w2 = d.w2 ?? d.w;
@@ -143,7 +144,7 @@ export function buildFrame(problem) {
         covered += hi - lo;
       }
     }
-    if (covered < len - TOL) return { error: 'A distributed load is not on a member. Draw it along a member.' };
+    if (covered < len - TOL) return { error: t('frame.merataTakDiBatang') };
   }
 
   /** Where a point sits: at a joint, inside a segment, or nowhere. */
@@ -158,15 +159,15 @@ export function buildFrame(problem) {
   };
 
   for (const [items, pointName] of [
-    [problem.supports, 'support'],
-    [problem.forces, 'point force'],
-    [problem.moments, 'applied moment'],
+    [problem.supports, 'benda.support'],
+    [problem.forces, 'benda.force'],
+    [problem.moments, 'benda.moment'],
   ]) {
     for (let i = 0; i < items.length; i++) {
       const item = items[i];
       if (!locate(item.x, item.y)) {
         return {
-          error: `The ${pointName} ${i + 1} is not on a member. Place it on a member or joint.`,
+          error: t('frame.titikTakDiBatang', { benda: t(pointName), nomor: i + 1 }),
         };
       }
     }
@@ -188,7 +189,7 @@ export function buildFrame(problem) {
         const u = stack.pop();
         for (const f of adj[u]) {
           if (f.segment === e.segment) continue;
-          if (f.other === hn) return { error: LOOP };
+          if (f.other === hn) return { error: LOOP() };
           segSet.add(f.segment);
           if (!nodeSet.has(f.other)) {
             nodeSet.add(f.other);
@@ -196,7 +197,7 @@ export function buildFrame(problem) {
           }
         }
       }
-      for (const v of nodeSet) if (used.has(v)) return { error: LOOP };
+      for (const v of nodeSet) if (used.has(v)) return { error: LOOP() };
       nodeSet.forEach((v) => used.add(v));
 
       const far = nodes[e.other];

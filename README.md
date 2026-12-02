@@ -39,6 +39,24 @@ The Quick access menu is shared with the portfolio homepage and loads from
 connection; update `assets/quick-access.html` in the homepage project to change
 the menu for all three pages.
 
+## Language (ID | EN)
+
+The page is in Indonesian by default and switches to English with the `ID | EN`
+button next to the theme toggle. The button, auto-detection (English for devices
+outside Indonesia) and the `bahasa` cookie come from `/assets/js/bahasa.js` on
+asaiko.work; see the homepage README, section "Bahasa (ID | EN)".
+
+All texts live in `js/teks.js` as `{ id, en }` pairs:
+
+- Page text: give the element `data-i18n="key"` (or
+  `data-i18n-attr="title:key;aria-label:key2"`) in `index.html`. Its Indonesian
+  text must equal the dictionary entry.
+- Text built in JavaScript, including solver messages: `t('key', { name: value })`
+  from `js/teks.js`. Switching language re-runs the analysis, so messages are
+  rebuilt in the new language.
+- Without `bahasa.js` (opening the files locally) the page is Indonesian.
+- Example names inside `examples/*.json` and exported file names stay in English.
+
 ## Using it
 
 | Tool                 | Key               | What it does                                                                  |
@@ -179,8 +197,9 @@ js/model.js         problem data model and validation
 js/format.js        display rounding and equation text
 js/draw.js          SVG rendering, camera (zoom, pan, fit) and dimensions
 js/app.js           tools, pointer handling, panels
+js/teks.js          Indonesian / English texts and t()
 examples/           solved sample problems
-tests/              solver, hinge, truss, load, unit, dimension, view and internal force tests
+tests/              solver, hinge, truss, load, unit, dimension, view, internal force and language tests
 ```
 
 `solver.js` never touches the DOM, so it is easy to test and reuse. Rounding is only done when displaying, never inside the solver.
@@ -191,7 +210,7 @@ tests/              solver, hinge, truss, load, unit, dimension, view and intern
 npm test
 ```
 
-Uses Node's built-in test runner (Node 18 or later). No dependencies to install. The tests check textbook problems against hand calculations (including V = wL/2 and M = wL²/8 for a uniformly loaded beam, and the cantilever wall moment), confirm the equilibrium check balances, and cover the unstable, indeterminate and diagram-unavailable cases. The view tests check that fitting centres the drawing, that zooming keeps the point under the cursor fixed, that grid lines stay at least 40 px apart at every zoom, and that dimension labels follow the chosen unit.
+Uses Node's built-in test runner (Node 20 or later). No dependencies to install. `npm test` loads `tests/setup.js` first, which sets the language to English so the solver tests read the English messages; `tests/bahasa.test.js` checks the dictionary against `index.html` and the code, and the Indonesian messages. The tests check textbook problems against hand calculations (including V = wL/2 and M = wL²/8 for a uniformly loaded beam, and the cantilever wall moment), confirm the equilibrium check balances, and cover the unstable, indeterminate and diagram-unavailable cases. The view tests check that fitting centres the drawing, that zooming keeps the point under the cursor fixed, that grid lines stay at least 40 px apart at every zoom, and that dimension labels follow the chosen unit.
 
 ## Roadmap
 

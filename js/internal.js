@@ -23,14 +23,16 @@
  */
 import { directionOf, portionParts } from './mathutil.js';
 import { buildFrame, TOL } from './frame.js';
+import { t } from './teks.js';
 
 const ZERO = 1e-9;
 const SAMPLES = 24; // samples per segment between load points
 
 export const DIAGRAM_INFO = {
-  N: { title: 'Normal force N', type: 'force', note: 'Tension is positive. In a truss, line thickness shows the size of the force.' },
-  V: { title: 'Shear force V (transversal)', type: 'force', note: 'Positive shear turns a segment clockwise.' },
-  M: { title: 'Bending moment M', type: 'moment', note: 'Drawn on the tension side. Positive is sagging (tension on the underside of a horizontal member).' },
+  // title and note are read in the active language each time they are used.
+  N: { type: 'force', get title() { return t('diagram.N.judul'); }, get note() { return t('diagram.N.catatan'); } },
+  V: { type: 'force', get title() { return t('diagram.V.judul'); }, get note() { return t('diagram.V.catatan'); } },
+  M: { type: 'moment', get title() { return t('diagram.M.judul'); }, get note() { return t('diagram.M.catatan'); } },
 };
 
 const tidy = (v) => (Math.abs(v) < ZERO ? 0 : v);

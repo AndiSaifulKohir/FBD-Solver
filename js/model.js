@@ -21,6 +21,7 @@
  */
 
 import { LENGTH_UNITS, FORCE_UNITS, DEFAULT_UNITS } from './units.js';
+import { t } from './teks.js';
 
 export const KINDS = {
   member: 'members',
@@ -84,17 +85,17 @@ export function removeItem(problem, id) {
 /** Validate raw JSON and return a complete problem. Throws Error with a readable message. */
 export function normalizeProblem(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
-    throw new Error('A problem file must contain a JSON object.');
+    throw new Error(t('impor.bukanObjek'));
   }
 
   const mode = raw.mode ?? 'frame';
-  if (!MODES.includes(mode)) throw new Error(`mode must be one of: ${MODES.join(', ')}.`);
+  if (!MODES.includes(mode)) throw new Error(t('impor.mode', { daftar: MODES.join(', ') }));
   const units = { ...DEFAULT_UNITS, ...(raw.units ?? {}) };
   if (!Object.hasOwn(LENGTH_UNITS, units.length)) {
-    throw new Error(`units.length must be one of: ${Object.keys(LENGTH_UNITS).join(', ')}.`);
+    throw new Error(t('impor.satuanPanjang', { daftar: Object.keys(LENGTH_UNITS).join(', ') }));
   }
   if (!Object.hasOwn(FORCE_UNITS, units.force)) {
-    throw new Error(`units.force must be one of: ${Object.keys(FORCE_UNITS).join(', ')}.`);
+    throw new Error(t('impor.satuanGaya', { daftar: Object.keys(FORCE_UNITS).join(', ') }));
   }
   const problem = emptyProblem(
     typeof raw.name === 'string' && raw.name.trim() ? raw.name.trim() : 'Untitled problem',
@@ -112,15 +113,15 @@ export function normalizeProblem(raw) {
   const num = (value, where, fallback) => {
     if (value === undefined && fallback !== undefined) return fallback;
     const n = typeof value === 'string' && value.trim() === '' ? NaN : Number(value);
-    if (value === null || !Number.isFinite(n)) throw new Error(`${where} must be a number.`);
+    if (value === null || !Number.isFinite(n)) throw new Error(t('impor.angka', { lokasi: where }));
     return n;
   };
 
   const list = (key) => {
     const value = raw[key] ?? [];
-    if (!Array.isArray(value)) throw new Error(`"${key}" must be a list.`);
+    if (!Array.isArray(value)) throw new Error(t('impor.daftar', { kunci: key }));
     value.forEach((item, i) => {
-      if (!item || typeof item !== 'object') throw new Error(`${key}[${i}] must be an object.`);
+      if (!item || typeof item !== 'object') throw new Error(t('impor.objek', { lokasi: `${key}[${i}]` }));
     });
     return value;
   };
@@ -139,7 +140,7 @@ export function normalizeProblem(raw) {
   list('supports').forEach((s, i) => {
     const at = `supports[${i}]`;
     if (!SUPPORT_TYPES.includes(s.type)) {
-      throw new Error(`${at}.type must be one of: ${SUPPORT_TYPES.join(', ')}.`);
+      throw new Error(t('impor.jenisTumpuan', { lokasi: at, daftar: SUPPORT_TYPES.join(', ') }));
     }
     const support = {
       id: idFor(s, 's'),

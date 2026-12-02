@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,104 +13,106 @@
       savedTheme === "dark" || (!savedTheme && prefersDark) ? "dark" : "light"
     );
   </script>
+  <!-- Language ID | EN: button and detection from asaiko.work; texts in js/teks.js -->
+  <script src="/assets/js/bahasa.js"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div class="app">
     <header class="top">
       <div class="header-top">
-        <a class="logo" href="/" aria-label="andisaifulkohir home">andisaifulkohir<span>.</span></a>
+        <a class="logo" href="/" aria-label="Beranda andisaifulkohir" data-i18n-attr="aria-label:hal.beranda">andisaifulkohir<span>.</span></a>
         <div class="header-controls">
-          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti ke mode gelap" aria-pressed="false">
             <span id="theme-icon" aria-hidden="true">☾</span>
           </button>
         </div>
       </div>
       <div>
         <h1>Free body diagram solver</h1>
-        <p class="sub">Beams, frames and trusses: draw, load, and read off reactions, internal forces and bar forces.</p>
+        <p class="sub" data-i18n="hal.sub">Balok, portal, dan rangka batang: gambar, beri beban, lalu baca reaksi, gaya dalam, dan gaya batang.</p>
       </div>
       <div class="actions">
-        <label class="visually-hidden" for="examples">Load an example</label>
+        <label class="visually-hidden" for="examples" data-i18n="hal.contoh">Muat contoh</label>
         <select id="examples" class="btn">
-          <option value="">Load an example…</option>
-          <option value="simply-supported-beam.json">Simply supported beam</option>
-          <option value="overhanging-beam.json">Beam with an applied moment</option>
-          <option value="beam-udl.json">Beam with distributed load</option>
-          <option value="beam-triangular.json">Beam with triangular load</option>
-          <option value="beam-trapezoid.json">Beam with trapezoidal load</option>
-          <option value="three-hinged-portal.json">Three-hinged portal</option>
-          <option value="truss-triangle.json">Truss: triangle</option>
-          <option value="truss-warren.json">Truss: Warren</option>
-          <option value="cantilever-udl.json">Cantilever with distributed load</option>
-          <option value="inclined-load.json">Inclined load on a beam</option>
-          <option value="portal-frame.json">Portal frame</option>
+          <option value="" data-i18n="hal.contohPilih">Muat contoh…</option>
+          <option value="simply-supported-beam.json" data-i18n="contoh.balokSederhana">Balok sederhana</option>
+          <option value="overhanging-beam.json" data-i18n="contoh.momen">Balok dengan momen luar</option>
+          <option value="beam-udl.json" data-i18n="contoh.merata">Balok dengan beban merata</option>
+          <option value="beam-triangular.json" data-i18n="contoh.segitiga">Balok dengan beban segitiga</option>
+          <option value="beam-trapezoid.json" data-i18n="contoh.trapesium">Balok dengan beban trapesium</option>
+          <option value="three-hinged-portal.json" data-i18n="contoh.portalTigaSendi">Portal tiga sendi</option>
+          <option value="truss-triangle.json" data-i18n="contoh.rangkaSegitiga">Rangka batang: segitiga</option>
+          <option value="truss-warren.json" data-i18n="contoh.rangkaWarren">Rangka batang: Warren</option>
+          <option value="cantilever-udl.json" data-i18n="contoh.kantilever">Kantilever dengan beban merata</option>
+          <option value="inclined-load.json" data-i18n="contoh.miring">Beban miring pada balok</option>
+          <option value="portal-frame.json" data-i18n="contoh.portal">Portal</option>
         </select>
-        <span class="units" role="group" aria-label="Units">
-          <label for="unit-length">Units</label>
-          <select id="unit-length" class="btn" title="Length unit">
+        <span class="units" role="group" aria-label="Satuan" data-i18n-attr="aria-label:hal.satuan">
+          <label for="unit-length" data-i18n="hal.satuan">Satuan</label>
+          <select id="unit-length" class="btn" title="Satuan panjang" data-i18n-attr="title:hal.satuanPanjang">
             <option value="m">m</option>
             <option value="cm">cm</option>
             <option value="mm">mm</option>
             <option value="ft">ft</option>
             <option value="in">in</option>
           </select>
-          <label class="visually-hidden" for="unit-force">Force unit</label>
-          <select id="unit-force" class="btn" title="Force unit">
+          <label class="visually-hidden" for="unit-force" data-i18n="hal.satuanGaya">Satuan gaya</label>
+          <select id="unit-force" class="btn" title="Satuan gaya" data-i18n-attr="title:hal.satuanGaya">
             <option value="kN">kN</option>
             <option value="N">N</option>
             <option value="kip">kip</option>
             <option value="lbf">lbf</option>
           </select>
         </span>
-        <button class="btn" type="button" id="undo" disabled>Undo</button>
-        <button class="btn" type="button" id="import">Import</button>
-        <button class="btn" type="button" id="export">Export</button>
-        <button class="btn" type="button" id="clear">Clear</button>
+        <button class="btn" type="button" id="undo" disabled data-i18n="hal.batal">Batal</button>
+        <button class="btn" type="button" id="import" data-i18n="hal.impor">Impor</button>
+        <button class="btn" type="button" id="export" data-i18n="hal.ekspor">Ekspor</button>
+        <button class="btn" type="button" id="clear" data-i18n="hal.bersihkan">Bersihkan</button>
         <input type="file" id="file" accept=".json,application/json" hidden>
       </div>
     </header>
 
     <main>
-      <div class="toolbar" role="toolbar" aria-label="Drawing tools">
-        <div class="group" role="group" aria-label="Analysis type">
-          <button class="tool" type="button" data-set-mode="frame" aria-pressed="true" title="Beams and frames: rigid joints, optional hinges">Frame</button>
-          <button class="tool" type="button" data-set-mode="truss" aria-pressed="false" title="Pin-jointed bars, solved joint by joint">Truss</button>
+      <div class="toolbar" role="toolbar" aria-label="Alat gambar" data-i18n-attr="aria-label:hal.alatGambar">
+        <div class="group" role="group" aria-label="Jenis analisis" data-i18n-attr="aria-label:hal.jenisAnalisis">
+          <button class="tool" type="button" data-set-mode="frame" aria-pressed="true" title="Balok dan portal: sambungan kaku, engsel opsional" data-i18n-attr="title:alat.frameJudul" data-i18n="alat.frame">Portal</button>
+          <button class="tool" type="button" data-set-mode="truss" aria-pressed="false" title="Batang bersambungan sendi, dihitung per titik kumpul" data-i18n-attr="title:alat.trussJudul" data-i18n="alat.truss">Rangka</button>
         </div>
         <div class="group">
-          <button class="tool" type="button" data-tool="select" aria-pressed="true" title="Select and move (V)">Select <kbd>V</kbd></button>
+          <button class="tool" type="button" data-tool="select" aria-pressed="true" title="Pilih dan pindahkan (V)" data-i18n-attr="title:alat.pilihJudul"><span data-i18n="alat.pilih">Pilih</span> <kbd>V</kbd></button>
         </div>
         <div class="group">
-          <button class="tool" type="button" data-tool="member" aria-pressed="false" title="Draw members or bars (M)"><span class="frame-only">Member</span><span class="truss-only">Bar</span> <kbd>M</kbd></button>
-          <button class="tool frame-only" type="button" data-tool="hinge" aria-pressed="false" title="Hinge: an internal pin (H)">Hinge <kbd>H</kbd></button>
+          <button class="tool" type="button" data-tool="member" aria-pressed="false" title="Gambar batang (M)" data-i18n-attr="title:alat.batangJudul"><span class="frame-only" data-i18n="alat.batang">Batang</span><span class="truss-only" data-i18n="alat.batangRangka">Batang</span> <kbd>M</kbd></button>
+          <button class="tool frame-only" type="button" data-tool="hinge" aria-pressed="false" title="Engsel: sendi di dalam struktur (H)" data-i18n-attr="title:alat.engselJudul"><span data-i18n="alat.engsel">Engsel</span> <kbd>H</kbd></button>
         </div>
         <div class="group">
-          <button class="tool" type="button" data-tool="pin" aria-pressed="false" title="Pin support (P)">Pin <kbd>P</kbd></button>
-          <button class="tool" type="button" data-tool="roller" aria-pressed="false" title="Roller support (R)">Roller <kbd>R</kbd></button>
-          <button class="tool frame-only" type="button" data-tool="fixed" aria-pressed="false" title="Fixed support (F)">Fixed <kbd>F</kbd></button>
+          <button class="tool" type="button" data-tool="pin" aria-pressed="false" title="Tumpuan sendi (P)" data-i18n-attr="title:alat.sendiJudul"><span data-i18n="alat.sendi">Sendi</span> <kbd>P</kbd></button>
+          <button class="tool" type="button" data-tool="roller" aria-pressed="false" title="Tumpuan rol (R)" data-i18n-attr="title:alat.rolJudul"><span data-i18n="alat.rol">Rol</span> <kbd>R</kbd></button>
+          <button class="tool frame-only" type="button" data-tool="fixed" aria-pressed="false" title="Tumpuan jepit (F)" data-i18n-attr="title:alat.jepitJudul"><span data-i18n="alat.jepit">Jepit</span> <kbd>F</kbd></button>
         </div>
         <div class="group">
-          <button class="tool" type="button" data-tool="force" aria-pressed="false" title="Point force (L)">Force <kbd>L</kbd></button>
-          <button class="tool frame-only" type="button" data-tool="moment" aria-pressed="false" title="Applied moment (C)">Moment <kbd>C</kbd></button>
-          <button class="tool frame-only" type="button" data-tool="udl" aria-pressed="false" title="Distributed load (D)">Distributed <kbd>D</kbd></button>
+          <button class="tool" type="button" data-tool="force" aria-pressed="false" title="Gaya terpusat (L)" data-i18n-attr="title:alat.gayaJudul"><span data-i18n="alat.gaya">Gaya</span> <kbd>L</kbd></button>
+          <button class="tool frame-only" type="button" data-tool="moment" aria-pressed="false" title="Momen luar (C)" data-i18n-attr="title:alat.momenJudul"><span data-i18n="alat.momen">Momen</span> <kbd>C</kbd></button>
+          <button class="tool frame-only" type="button" data-tool="udl" aria-pressed="false" title="Beban merata (D)" data-i18n-attr="title:alat.merataJudul"><span data-i18n="alat.merata">Merata</span> <kbd>D</kbd></button>
         </div>
       </div>
 
-      <div class="views" role="group" aria-label="Diagram view">
-        <button class="tool" type="button" data-view="fbd" aria-pressed="true" title="Free body diagram (1)">Diagram <kbd>1</kbd></button>
-        <button class="tool" type="button" data-view="N" aria-pressed="false" title="Normal force diagram (2)">Normal N <kbd>2</kbd></button>
-        <button class="tool frame-only" type="button" data-view="V" aria-pressed="false" title="Shear (transversal) force diagram (3)">Shear V <kbd>3</kbd></button>
-        <button class="tool frame-only" type="button" data-view="M" aria-pressed="false" title="Bending moment diagram (4)">Moment M <kbd>4</kbd></button>
+      <div class="views" role="group" aria-label="Tampilan diagram" data-i18n-attr="aria-label:hal.tampilanDiagram">
+        <button class="tool" type="button" data-view="fbd" aria-pressed="true" title="Diagram benda bebas (1)" data-i18n-attr="title:tampil.fbdJudul"><span data-i18n="tampil.fbd">Diagram</span> <kbd>1</kbd></button>
+        <button class="tool" type="button" data-view="N" aria-pressed="false" title="Diagram gaya normal (2)" data-i18n-attr="title:tampil.NJudul"><span data-i18n="tampil.N">Normal N</span> <kbd>2</kbd></button>
+        <button class="tool frame-only" type="button" data-view="V" aria-pressed="false" title="Diagram gaya geser (transversal) (3)" data-i18n-attr="title:tampil.VJudul"><span data-i18n="tampil.V">Geser V</span> <kbd>3</kbd></button>
+        <button class="tool frame-only" type="button" data-view="M" aria-pressed="false" title="Diagram momen lentur (4)" data-i18n-attr="title:tampil.MJudul"><span data-i18n="tampil.M">Momen M</span> <kbd>4</kbd></button>
       </div>
 
       <div class="stage">
-        <div class="zoombar" role="group" aria-label="View controls">
-          <button class="zbtn" type="button" id="zoom-in" title="Zoom in (+)" aria-label="Zoom in">+</button>
-          <button class="zbtn" type="button" id="zoom-out" title="Zoom out (−)" aria-label="Zoom out">−</button>
-          <button class="zbtn wide" type="button" id="zoom-fit" title="Centre and fit the drawing (0)">Fit</button>
-          <button class="zbtn wide" type="button" id="toggle-dims" aria-pressed="true" title="Show automatic dimensions">Dims</button>
+        <div class="zoombar" role="group" aria-label="Kontrol tampilan" data-i18n-attr="aria-label:hal.kontrolTampilan">
+          <button class="zbtn" type="button" id="zoom-in" title="Perbesar (+)" aria-label="Perbesar" data-i18n-attr="title:zoom.masukJudul;aria-label:zoom.masuk">+</button>
+          <button class="zbtn" type="button" id="zoom-out" title="Perkecil (−)" aria-label="Perkecil" data-i18n-attr="title:zoom.keluarJudul;aria-label:zoom.keluar">−</button>
+          <button class="zbtn wide" type="button" id="zoom-fit" title="Tengahkan dan paskan gambar (0)" data-i18n-attr="title:zoom.pasJudul" data-i18n="zoom.pas">Pas</button>
+          <button class="zbtn wide" type="button" id="toggle-dims" aria-pressed="true" title="Tampilkan dimensi otomatis" data-i18n-attr="title:zoom.dimensiJudul" data-i18n="zoom.dimensi">Dimensi</button>
         </div>
-        <svg id="canvas" class="tool-select" viewBox="0 0 1000 620" role="img" aria-label="Free body diagram drawing area"></svg>
+        <svg id="canvas" class="tool-select" viewBox="0 0 1000 620" role="img" aria-label="Area gambar diagram benda bebas" data-i18n-attr="aria-label:hal.kanvas"></svg>
       </div>
 
       <div class="hintbar">
@@ -122,17 +124,17 @@
 
     <aside class="side">
       <section class="panel" aria-labelledby="props-title">
-        <h2 id="props-title">Selected item</h2>
+        <h2 id="props-title" data-i18n="hal.itemTerpilih">Item terpilih</h2>
         <div id="props"></div>
       </section>
       <section class="panel" aria-labelledby="results-title">
-        <h2 id="results-title">Solution</h2>
+        <h2 id="results-title" data-i18n="hal.solusi">Solusi</h2>
         <div id="results" aria-live="polite"></div>
       </section>
     </aside>
   </div>
 
-  <noscript>This tool needs JavaScript to draw and solve problems.</noscript>
+  <noscript>Alat ini memerlukan JavaScript untuk menggambar dan menghitung.</noscript>
   <script src="/assets/js/quick-access.js"></script>
   <script type="module" src="js/app.js"></script>
 </body>

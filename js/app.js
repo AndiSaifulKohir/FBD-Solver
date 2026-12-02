@@ -6,6 +6,7 @@ import { internalForces, DIAGRAM_INFO } from './internal.js';
 import { emptyProblem, normalizeProblem, uid, findItem, removeItem, pointKeys } from './model.js';
 import { fmt, equationText } from './format.js';
 import { setUnits, toDisplay, fromDisplay, unitLabel } from './units.js';
+import { t } from './teks.js';
 
 const $ = (id) => document.getElementById(id);
 const svg = $('canvas');
@@ -24,7 +25,7 @@ const themeIcon = $('theme-icon');
 
 function updateThemeToggle(isDark) {
   themeToggle.setAttribute('aria-pressed', String(isDark));
-  themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  themeToggle.setAttribute('aria-label', t(isDark ? 'tema.keTerang' : 'tema.keGelap'));
   themeIcon.textContent = isDark ? '☀' : '☾';
 }
 
@@ -123,13 +124,14 @@ function refresh({ panel = true } = {}) {
   undoBtn.disabled = history.length === 0;
 }
 
-/* Each field is [key, label, unit type]. Unit types: length, force, dist, moment, angle. */
+/* Each field is [key, label, unit type]. The label is a js/teks.js key, or plain text (x, y).
+   Unit types: length, force, dist, moment, angle. */
 const FIELDS = {
   member: [
-    ['x1', 'Start x', 'length'],
-    ['y1', 'Start y', 'length'],
-    ['x2', 'End x', 'length'],
-    ['y2', 'End y', 'length'],
+    ['x1', 'isian.awalX', 'length'],
+    ['y1', 'isian.awalY', 'length'],
+    ['x2', 'isian.akhirX', 'length'],
+    ['y2', 'isian.akhirY', 'length'],
   ],
   support: [
     ['x', 'x', 'length'],
@@ -138,47 +140,48 @@ const FIELDS = {
   force: [
     ['x', 'x', 'length'],
     ['y', 'y', 'length'],
-    ['magnitude', 'Magnitude', 'force'],
-    ['angle', 'Direction', 'angle'],
+    ['magnitude', 'isian.besar', 'force'],
+    ['angle', 'isian.arah', 'angle'],
   ],
   moment: [
     ['x', 'x', 'length'],
     ['y', 'y', 'length'],
-    ['value', 'Moment', 'moment'],
+    ['value', 'isian.momen', 'moment'],
   ],
   hinge: [
     ['x', 'x', 'length'],
     ['y', 'y', 'length'],
   ],
   udl: [
-    ['x1', 'Start x', 'length'],
-    ['y1', 'Start y', 'length'],
-    ['x2', 'End x', 'length'],
-    ['y2', 'End y', 'length'],
-    ['w', 'Start magnitude', 'dist'],
-    ['w2', 'End magnitude', 'dist'],
-    ['angle', 'Direction', 'angle'],
+    ['x1', 'isian.awalX', 'length'],
+    ['y1', 'isian.awalY', 'length'],
+    ['x2', 'isian.akhirX', 'length'],
+    ['y2', 'isian.akhirY', 'length'],
+    ['w', 'isian.besarAwal', 'dist'],
+    ['w2', 'isian.besarAkhir', 'dist'],
+    ['angle', 'isian.arah', 'angle'],
   ],
 };
 
+/* Titles and notes are js/teks.js keys, read in the active language when the panel is drawn. */
 const TITLES = {
-  member: 'Member',
-  support: 'Support',
-  force: 'Point force',
-  moment: 'Applied moment',
-  udl: 'Distributed load',
-  hinge: 'Hinge',
+  member: 'judul.member',
+  support: 'judul.support',
+  force: 'judul.force',
+  moment: 'judul.moment',
+  udl: 'judul.udl',
+  hinge: 'judul.hinge',
 };
 
 const NOTES = {
-  force: 'Positive is along the direction of the arrow. 0° points right, 90° points up.',
-  udl: 'Start and end magnitude can differ. Equal values give a uniform load, and 0 at one end gives a triangle.',
-  moment: 'Positive is counterclockwise.',
-  hinge: 'An internal pin. It carries force but no bending moment, so it adds an equilibrium equation.',
+  force: 'catatan.force',
+  udl: 'catatan.udl',
+  moment: 'catatan.moment',
+  hinge: 'catatan.hinge',
 };
 
 function fieldHtml(key, label, type, value) {
-  return `<label class="field"><span class="field-name">${label}</span>
+  return `<label class="field"><span class="field-name">${label.includes('.') ? t(label) : label}</span>
     <span class="field-input"><input type="number" step="any" inputmode="decimal" data-field="${key}" data-type="${type}" value="${+toDisplay(type, value).toFixed(4)}"><span class="unit">${unitLabel(type)}</span></span></label>`;
 }
 
@@ -186,20 +189,20 @@ function renderProps() {
   const found = state.selected && findItem(state.problem, state.selected);
   if (!found) {
     propsEl.innerHTML =
-      '<p class="empty">Nothing selected. Choose a tool and click the drawing, or use Select and click an item.</p>';
+      `<p class="empty">${t('panel.kosong')}</p>`;
     return;
   }
   const { kind, item } = found;
-  let html = `<h3>${TITLES[kind]}</h3>`;
+  let html = `<h3>${t(TITLES[kind])}</h3>`;
 
   if (kind === 'support') {
     const index = state.problem.supports.indexOf(item);
-    html = `<h3>Support ${supportLabel(index)}</h3>
-      <label class="field"><span class="field-name">Type</span>
+    html = `<h3>${t('judul.supportNomor', { label: supportLabel(index) })}</h3>
+      <label class="field"><span class="field-name">${t('isian.jenis')}</span>
         <span class="field-input"><select data-field="type">
           ${['pin', 'roller', 'fixed']
-            .filter((t) => state.problem.mode !== 'truss' || t !== 'fixed' || item.type === 'fixed')
-            .map((t) => `<option value="${t}"${t === item.type ? ' selected' : ''}>${t[0].toUpperCase()}${t.slice(1)}</option>`)
+            .filter((type) => state.problem.mode !== 'truss' || type !== 'fixed' || item.type === 'fixed')
+            .map((type) => `<option value="${type}"${type === item.type ? ' selected' : ''}>${t(`tumpuan.${type}`)}</option>`)
             .join('')}
         </select></span></label>`;
   }
@@ -207,12 +210,12 @@ function renderProps() {
   html += FIELDS[kind].map(([key, label, type]) => fieldHtml(key, label, type, item[key] ?? item.w)).join('');
 
   if (kind === 'support' && item.type === 'roller') {
-    html += fieldHtml('angle', 'Reaction direction', 'angle', item.angle ?? 90);
-    html += '<p class="note">The direction the roller pushes on the body. 90° is up.</p>';
+    html += fieldHtml('angle', 'isian.arahReaksi', 'angle', item.angle ?? 90);
+    html += `<p class="note">${t('catatan.rol')}</p>`;
   }
-  if (NOTES[kind]) html += `<p class="note">${NOTES[kind]}</p>`;
-  if (kind === 'udl') html += '<button class="btn" type="button" data-action="uniform">Make uniform (end = start)</button> ';
-  html += '<button class="btn danger" type="button" data-action="delete">Delete</button>';
+  if (NOTES[kind]) html += `<p class="note">${t(NOTES[kind])}</p>`;
+  if (kind === 'udl') html += `<button class="btn" type="button" data-action="uniform">${t('panel.seragam')}</button> `;
+  html += `<button class="btn danger" type="button" data-action="delete">${t('panel.hapus')}</button>`;
   propsEl.innerHTML = html;
 }
 
@@ -223,11 +226,11 @@ const DIRECTION_GLYPH = {
 };
 
 function reactionsList(sol) {
-  let html = '<h3>Reactions</h3><dl class="values">';
+  let html = `<h3>${t('hasil.reaksi')}</h3><dl class="values">`;
   for (const u of sol.unknowns) {
     const isMoment = u.kind === 'M';
     const note =
-      u.kind === 'R' ? `along ${fmt(u.angle)}°` : DIRECTION_GLYPH[u.kind] ? DIRECTION_GLYPH[u.kind](u.value) : '';
+      u.kind === 'R' ? t('hasil.sepanjang', { sudut: fmt(u.angle) }) : DIRECTION_GLYPH[u.kind] ? DIRECTION_GLYPH[u.kind](u.value) : '';
     html += `<div><dt>${u.label}</dt><dd>${isMoment ? Mo(u.value) : F(u.value)} <span class="unit">${unitLabel(isMoment ? 'moment' : 'force')}</span> <span class="dir">${note}</span></dd></div>`;
   }
   return `${html}</dl>`;
@@ -238,8 +241,8 @@ function checkLine(c) {
     .map((m) => `ΣM(${Lg(m.about.x)}, ${Lg(m.about.y)}) = ${Mo(m.value)}`)
     .join(', ');
   const joint =
-    c.worstJoint !== undefined ? `<br>Largest unbalanced force at any joint: ${F(c.worstJoint)} ${unitLabel('force')}` : '';
-  return `<h3>Equilibrium check</h3><p class="check ${c.ok ? 'ok' : 'error'}">ΣFx = ${F(c.fx)}, ΣFy = ${F(c.fy)}, ${moments}${joint}</p>`;
+    c.worstJoint !== undefined ? `<br>${t('hasil.cekJoint')} ${F(c.worstJoint)} ${unitLabel('force')}` : '';
+  return `<h3>${t('hasil.cek')}</h3><p class="check ${c.ok ? 'ok' : 'error'}">ΣFx = ${F(c.fx)}, ΣFy = ${F(c.fy)}, ${moments}${joint}</p>`;
 }
 
 function renderTrussResults(sol) {
@@ -248,13 +251,13 @@ function renderTrussResults(sol) {
 
   if (sol.status === 'solved') {
     html += reactionsList(sol);
-    html += '<h3>Bar forces</h3><dl class="values">';
+    html += `<h3>${t('hasil.gayaBatang')}</h3><dl class="values">`;
     for (const b of sol.bars) {
-      html += `<div><dt>${b.label} <span class="dir">${sol.joints[b.a].label}–${sol.joints[b.b].label}</span></dt><dd>${signed(F(b.force), b.force)} <span class="unit">${unitLabel('force')}</span> <span class="dir">${b.state}</span></dd></div>`;
+      html += `<div><dt>${b.label} <span class="dir">${sol.joints[b.a].label}–${sol.joints[b.b].label}</span></dt><dd>${signed(F(b.force), b.force)} <span class="unit">${unitLabel('force')}</span> <span class="dir">${t(`hasil.${b.state}`)}</span></dd></div>`;
     }
-    html += '</dl><p class="note">Positive is tension, negative is compression. Joints are numbered on the drawing.</p>';
+    html += `</dl><p class="note">${t('hasil.catatanRangka')}</p>`;
     const zero = sol.bars.filter((b) => b.state === 'zero').map((b) => b.label);
-    if (zero.length) html += `<p class="note">Zero-force members: ${zero.join(', ')}.</p>`;
+    if (zero.length) html += `<p class="note">${t('hasil.batangNol', { daftar: zero.join(', ') })}</p>`;
     html += checkLine(sol.check);
   }
   resultsEl.innerHTML = html;
@@ -284,41 +287,41 @@ function renderResults(sol) {
 
   const inf = state.internal;
   if (sol.status === 'solved' && inf && inf.status === 'ok') {
-    html += '<h3>Internal forces</h3><dl class="values">';
+    html += `<h3>${t('hasil.gayaDalam')}</h3><dl class="values">`;
     for (const key of ['N', 'V', 'M']) {
       const { max, min } = inf.summary[key];
       const type = DIAGRAM_INFO[key].type;
       const show = (v) => (type === 'moment' ? Mo(v) : F(v));
       const unit = unitLabel(type);
-      const at = (w) => `at (${Lg(w.x)}, ${Lg(w.y)})`;
+      const at = (w) => t('hasil.di', { x: Lg(w.x), y: Lg(w.y) });
       if (Math.abs(max.value) < 1e-9 && Math.abs(min.value) < 1e-9) {
-        html += `<div><dt>${key}</dt><dd>0 <span class="unit">${unit}</span> <span class="dir">everywhere</span></dd></div>`;
+        html += `<div><dt>${key}</dt><dd>0 <span class="unit">${unit}</span> <span class="dir">${t('hasil.semua')}</span></dd></div>`;
         continue;
       }
       html += `<div><dt>${key} max</dt><dd>${signed(show(max.value), max.value)} <span class="unit">${unit}</span> <span class="dir">${at(max)}</span></dd></div>`;
       html += `<div><dt>${key} min</dt><dd>${signed(show(min.value), min.value)} <span class="unit">${unit}</span> <span class="dir">${at(min)}</span></dd></div>`;
     }
-    html += '</dl><p class="note">Use the buttons above the drawing to see the N, V and M diagrams.</p>';
+    html += `</dl><p class="note">${t('hasil.catatanDiagram')}</p>`;
   }
 
   const resultants = sol.loads.distributed ?? [];
   if (resultants.length) {
-    html += '<h3>Distributed load resultants</h3><dl class="values">';
+    html += `<h3>${t('hasil.resultan')}</h3><dl class="values">`;
     for (const w of resultants) {
-      html += `<div><dt>${w.label}</dt><dd>${F(w.total)} <span class="unit">${unitLabel('force')}</span> <span class="dir">at (${Lg(w.x)}, ${Lg(w.y)})</span></dd></div>`;
+      html += `<div><dt>${w.label}</dt><dd>${F(w.total)} <span class="unit">${unitLabel('force')}</span> <span class="dir">${t('hasil.di', { x: Lg(w.x), y: Lg(w.y) })}</span></dd></div>`;
     }
     html += '</dl>';
   }
 
   if (sol.system) {
     const o = sol.system.origin;
-    html += `<h3>Equilibrium equations</h3><pre class="eqs">${sol.system.rows
+    html += `<h3>${t('hasil.persamaan')}</h3><pre class="eqs">${sol.system.rows
       .map((row) => {
         const shown = displayRow(row, sol.unknowns);
         return `${row.name}: ${equationText(shown, sol.system.labels)} = 0`;
       })
       .join('\n')}</pre>
-      <p class="note">Moments are taken about A at (${Lg(o.x)}, ${Lg(o.y)}) ${unitLabel('length')}. Counterclockwise is positive.</p>`;
+      <p class="note">${t('hasil.catatanMomen', { x: Lg(o.x), y: Lg(o.y), satuan: unitLabel('length') })}</p>`;
   }
 
   if (sol.check) html += checkLine(sol.check);
@@ -329,23 +332,23 @@ function renderResults(sol) {
 /* ---------- tools ---------- */
 
 const HINTS = {
-  select: 'Click an item to edit it, drag to move it. Drag empty space to pan, scroll to zoom.',
-  member: 'Click to start a member, then click to place each joint. Press Esc to finish.',
-  pin: 'Click where the pin support goes.',
-  roller: 'Click where the roller support goes.',
-  fixed: 'Click where the fixed support goes.',
-  force: 'Click the point where the force acts.',
-  moment: 'Click the point where the moment acts.',
-  udl: 'Click the start of the distributed load, then click its end.',
-  hinge: 'Click a point on a member to insert a hinge (an internal pin).',
+  select: 'petunjuk.select',
+  member: 'petunjuk.member',
+  pin: 'petunjuk.pin',
+  roller: 'petunjuk.roller',
+  fixed: 'petunjuk.fixed',
+  force: 'petunjuk.force',
+  moment: 'petunjuk.moment',
+  udl: 'petunjuk.udl',
+  hinge: 'petunjuk.hinge',
 };
 
 function updateHint() {
   if (state.view !== 'fbd') {
-    hintEl.textContent = `Viewing ${state.problem.mode === 'truss' ? 'axial' : 'internal'} forces. Press 1 or pick a tool to go back to editing.`;
-  } else if (state.pending && state.tool === 'member') hintEl.textContent = 'Click the next joint. Press Esc to finish.';
-  else if (state.pending && state.tool === 'udl') hintEl.textContent = 'Click the end of the distributed load.';
-  else hintEl.textContent = HINTS[state.tool];
+    hintEl.textContent = t(state.problem.mode === 'truss' ? 'petunjuk.lihatAksial' : 'petunjuk.lihatDalam');
+  } else if (state.pending && state.tool === 'member') hintEl.textContent = t('petunjuk.jointBerikut');
+  else if (state.pending && state.tool === 'udl') hintEl.textContent = t('petunjuk.ujungMerata');
+  else hintEl.textContent = t(HINTS[state.tool]);
 }
 
 const TOOLS_BY_MODE = {
@@ -747,7 +750,7 @@ fileInput.addEventListener('change', async () => {
   try {
     loadRaw(JSON.parse(await file.text()));
   } catch (err) {
-    notify(`Could not open ${file.name}: ${err.message}`);
+    notify(t('berkas.gagalBuka', { nama: file.name, pesan: err.message }));
   }
 });
 
@@ -756,10 +759,10 @@ examplesEl.addEventListener('change', async () => {
   if (!file) return;
   try {
     const res = await fetch(`examples/${file}`);
-    if (!res.ok) throw new Error(`${file} was not found.`);
+    if (!res.ok) throw new Error(t('berkas.tidakAda', { nama: file }));
     loadRaw(await res.json());
   } catch (err) {
-    notify(`${err.message} Serve the folder over HTTP (see the README) so examples can load.`);
+    notify(t('berkas.perluHttp', { pesan: err.message }));
   }
   examplesEl.value = '';
 });
@@ -818,3 +821,11 @@ window.addEventListener('keydown', (e) => {
 setUnits(state.problem.units);
 fitCamera(state.problem, { dims: state.dims }); // start with the drawing centred
 setTool('select');
+
+// Language switch (ID | EN): static text is swapped by bahasa.js; redraw everything built here.
+document.addEventListener('bahasa:ganti', () => {
+  updateThemeToggle(document.documentElement.getAttribute('data-theme') === 'dark');
+  notify();
+  updateHint();
+  refresh();
+});
