@@ -4,7 +4,7 @@ import { cpSync, rmSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const out = join('dist', 'fbd-solver');
-const files = ['index.html', 'css', 'js', 'examples'];
+const files = ['index.html', 'favicon.svg', 'apple-touch-icon.png', 'css', 'js', 'examples'];
 
 rmSync('dist', { recursive: true, force: true });
 mkdirSync(out, { recursive: true });

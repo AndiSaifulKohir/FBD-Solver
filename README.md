@@ -184,6 +184,8 @@ Problems are plain JSON. `mode` is `"frame"` (the default) or `"truss"`. A distr
 
 ```
 index.html          page
+favicon.svg         tab icon (copy; the master is in ikon/ of the homepage repo)
+apple-touch-icon.png  iPhone home screen icon (copy, same source)
 css/style.css       styles
 js/solver.js        frame equilibrium solver with hinges (pure, no DOM, no rounding)
 js/frame.js         joints, segments and hinge branches of a frame (pure)
