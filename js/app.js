@@ -21,12 +21,10 @@ const examplesEl = $('examples');
 const unitLength = $('unit-length');
 const unitForce = $('unit-force');
 const themeToggle = $('theme-toggle');
-const themeIcon = $('theme-icon');
 
 function updateThemeToggle(isDark) {
   themeToggle.setAttribute('aria-pressed', String(isDark));
   themeToggle.setAttribute('aria-label', t(isDark ? 'tema.keTerang' : 'tema.keGelap'));
-  themeIcon.textContent = isDark ? '☀' : '☾';
 }
 
 const initialDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark';
