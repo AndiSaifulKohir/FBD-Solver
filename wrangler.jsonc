@@ -8,5 +8,7 @@
   "routes": [
     { "pattern": "asaiko.work/fbd-solver*", "zone_name": "asaiko.work" }
   ],
-  "workers_dev": true
+  "workers_dev": true,
+  // Required by Cloudflare's preview builds of pull requests (`wrangler preview`). It can stay empty.
+  "previews": {}
 }
