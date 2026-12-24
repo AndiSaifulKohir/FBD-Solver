@@ -11,7 +11,7 @@
 
 export const KAMUS = {
   // --- page (index.html) ---
-  'hal.beranda': { id: 'Beranda andisaifulkohir', en: 'andisaifulkohir home' },
+  'hal.beranda': { id: 'Beranda asaiko.work', en: 'asaiko.work home' },
   'hal.sub': {
     id: 'Balok, portal, dan rangka batang: gambar, beri beban, lalu baca reaksi, gaya dalam, dan gaya batang.',
     en: 'Beams, frames and trusses: draw, load, and read off reactions, internal forces and bar forces.',

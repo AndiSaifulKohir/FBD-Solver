@@ -4,11 +4,12 @@
   --surface: #ffffff;
   --surface-muted: #eef5fc;
   --text: #152235;
-  --text-muted: #66758a;
+  --text-muted: #5b6a7f;
   --border: #dce7f2;
   --blue: #1769aa;
   --blue-dark: #0e4f83;
   --blue-soft: #e2f0fc;
+  --on-blue: #ffffff;
   --shadow: 0 18px 45px rgba(29, 77, 115, 0.1);
   --paper: var(--background);
   --canvas: var(--surface);
@@ -23,12 +24,12 @@
   --select: var(--blue);
   --tension: #1f5fa8;
   --compression: #c4381f;
-  --ok-bg: #e0f1ea;
-  --ok-ink: #0b5d4f;
-  --warn-bg: #f8edd5;
-  --warn-ink: #7a4b08;
-  --error-bg: #f9e2dd;
-  --error-ink: #8f2412;
+  --ok-bg: #e3f5ea;
+  --ok-ink: #1f7a4d;
+  --warn-bg: #fcf0dc;
+  --warn-ink: #875200;
+  --error-bg: #fbe6e3;
+  --error-ink: #b3261e;
   --info-bg: #e2f0fc;
   --info-ink: #34506b;
   --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -46,6 +47,7 @@
   --blue: #5aabeb;
   --blue-dark: #86c5f3;
   --blue-soft: #183950;
+  --on-blue: #0d141c;
   --shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
   --canvas: #101923;
   --grid: #213140;
@@ -55,12 +57,12 @@
   --couple: #f2a35c;
   --tension: #6fd6ff;
   --compression: #ff8a80;
-  --ok-bg: #18382f;
-  --ok-ink: #8fe3bf;
-  --warn-bg: #3b3020;
-  --warn-ink: #f2c879;
-  --error-bg: #3d2525;
-  --error-ink: #ff9b92;
+  --ok-bg: #16352a;
+  --ok-ink: #4cc38a;
+  --warn-bg: #3a2f14;
+  --warn-ink: #e3b341;
+  --error-bg: #3d1f1d;
+  --error-ink: #f2736b;
   --info-bg: #1d3042;
   --info-ink: #b5d5f0;
 }
@@ -77,6 +79,7 @@
     --blue: #5aabeb;
     --blue-dark: #86c5f3;
     --blue-soft: #183950;
+    --on-blue: #0d141c;
     --shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
     --canvas: #101923;
     --grid: #213140;
@@ -86,12 +89,12 @@
     --couple: #f2a35c;
     --tension: #6fd6ff;
     --compression: #ff8a80;
-    --ok-bg: #18382f;
-    --ok-ink: #8fe3bf;
-    --warn-bg: #3b3020;
-    --warn-ink: #f2c879;
-    --error-bg: #3d2525;
-    --error-ink: #ff9b92;
+    --ok-bg: #16352a;
+    --ok-ink: #4cc38a;
+    --warn-bg: #3a2f14;
+    --warn-ink: #e3b341;
+    --error-bg: #3d1f1d;
+    --error-ink: #f2736b;
     --info-bg: #1d3042;
     --info-ink: #b5d5f0;
   }
@@ -166,8 +169,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .logo:hover { color: var(--blue); }
 
 .theme-toggle {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   border: 1px solid var(--border);
@@ -183,6 +186,26 @@ button, a { -webkit-tap-highlight-color: transparent; }
   border-color: var(--blue);
   background: var(--surface-muted);
   transform: rotate(12deg);
+}
+
+.theme-icon-moon { display: block; }
+.theme-icon-sun,
+:root[data-theme="dark"] .theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: block; }
+
+/* The Quick access button comes from asaiko.work at 38px; match the homepage header. */
+.header-controls button.quick-sidebar-toggle:not(.theme-toggle) {
+  width: 44px;
+  height: 44px;
+}
+
+.header-controls .quick-sidebar-toggle > span:first-child {
+  width: 16px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--blue);
+  box-shadow: 0 -5px 0 var(--blue), 0 5px 0 var(--blue);
+  font-size: 0;
 }
 
 .theme-toggle:focus-visible {
@@ -202,7 +225,7 @@ h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.15; lette
   padding: 24px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 16px;
   box-shadow: var(--shadow);
   transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -265,7 +288,7 @@ button, select, input { font: inherit; color: inherit; }
   margin-bottom: 12px;
   padding: 16px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--surface);
   box-shadow: 0 2px 8px rgba(29, 77, 115, 0.04);
 }
@@ -279,7 +302,7 @@ button, select, input { font: inherit; color: inherit; }
   border-bottom: 1px solid var(--line);
 }
 
-.tool[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.tool[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
 .tool[aria-pressed="true"]:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
 .tool kbd { margin-left: 6px; font: 12px var(--mono); opacity: 0.6; }
 
@@ -287,7 +310,7 @@ button, select, input { font: inherit; color: inherit; }
   position: relative;
   background: var(--canvas);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 8px 28px rgba(29, 77, 115, 0.08);
   transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
@@ -327,7 +350,7 @@ button, select, input { font: inherit; color: inherit; }
   min-width: 0;
   padding: 9px 11px;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 8px;
   background: var(--background);
   color: var(--text);
   font-family: var(--mono);
@@ -352,17 +375,17 @@ button, select, input { font: inherit; color: inherit; }
 .banner.ok {
   background: var(--ok-bg);
   color: var(--ok-ink);
-  border-color: rgba(11, 93, 79, 0.15);
+  border-color: rgba(31, 122, 77, 0.2);
 }
 .banner.warn {
   background: var(--warn-bg);
   color: var(--warn-ink);
-  border-color: rgba(122, 75, 8, 0.15);
+  border-color: rgba(135, 82, 0, 0.2);
 }
 .banner.error {
   background: var(--error-bg);
   color: var(--error-ink);
-  border-color: rgba(143, 36, 18, 0.15);
+  border-color: rgba(179, 38, 30, 0.2);
 }
 .banner.info {
   background: var(--info-bg);
@@ -533,7 +556,7 @@ body:not([data-mode="truss"]) .truss-only { display: none; }
 .zbtn[aria-pressed="true"] {
   background: var(--blue);
   border-color: var(--blue);
-  color: #fff;
+  color: var(--on-blue);
 }
 .zbtn[aria-pressed="true"]:hover {
   background: var(--blue-dark);
