@@ -236,4 +236,5 @@ MIT
 Live at https://asaiko.work/fbd-solver/. Cloudflare Workers Builds runs `npx wrangler deploy` on every push to `main`.
 `wrangler.jsonc` runs `node scripts/build-cloudflare.mjs`, which copies the site into `dist/fbd-solver/`, and sets the route `asaiko.work/fbd-solver*`. Old `asaiko.org` addresses are redirected by a Cloudflare Redirect Rule.
 When you add a new file the site needs, add it to the list in `scripts/build-cloudflare.mjs`.
+The page footer shows `version` from `package.json`, filled in by the same script, so raise it with each release.
 Pull requests get their own preview build (`npx wrangler preview`), which needs the `previews` entry in `wrangler.jsonc`. Preview links are public.
