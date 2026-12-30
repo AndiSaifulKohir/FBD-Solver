@@ -16,6 +16,7 @@ export const KAMUS = {
     id: 'Balok, portal, dan rangka batang: gambar, beri beban, lalu baca reaksi, gaya dalam, dan gaya batang.',
     en: 'Beams, frames and trusses: draw, load, and read off reactions, internal forces and bar forces.',
   },
+  'hal.riwayat': { id: 'Riwayat versi', en: 'Version history' },
   'hal.contoh': { id: 'Muat contoh', en: 'Load an example' },
   'hal.contohPilih': { id: 'Muat contoh…', en: 'Load an example…' },
   'contoh.balokSederhana': { id: 'Balok sederhana', en: 'Simply supported beam' },

@@ -603,3 +603,4 @@ body:not([data-mode="truss"]) .truss-only { display: none; }
 
 /* Footer: nomor versi diisi scripts/build-cloudflare.mjs */
 .kaki { padding: 0 20px 28px; color: var(--text-muted); font-size: 0.8rem; text-align: center; }
+.kaki a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
